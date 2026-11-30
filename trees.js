@@ -28,3 +28,24 @@ function levelOrder(root) {
 }
 
 // levelOrder([1,2,3,4,5,6,7])   → [[1],[2,3],[4,5,6,7]]
+// Write insertIntoBST(root, val), which inserts a new value into a BST and returns the root. 
+// Add it as a new leaf in the spot the BST rule requires. All values are unique. The provided TreeNode is available: new TreeNode(val).
+class TreeNode {
+    constructor(val, left = null, right = null) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    } 
+}
+function insertIntoBST(root, val) {
+    if(root === null) return new TreeNode(val);
+    if(root.val > val) { 
+      root.left = insertIntoBST(root.left, val)
+    } else { 
+        root.right = insertIntoBST(root.right, val)
+    }
+    return root;
+}
+
+//insertIntoBST([4,2,7,1,3], 5)  → [4,2,7,1,3,5]
+
