@@ -49,3 +49,16 @@ function insertIntoBST(root, val) {
 
 //insertIntoBST([4,2,7,1,3], 5)  → [4,2,7,1,3,5]
 
+// Write isValidBST(root), which returns true if the tree is a valid BST. 
+// Duplicates are not allowed (strictly less on the left, strictly greater on the right). An empty tree is valid.
+function isValidBST(root) {
+    function validate(root, min, max) {
+        if(root === null) return true;
+        if(root.val <= min || root.val >= max) return false;
+        return validate(root.left, min, root.val) && 
+               validate(root.right, root.val, max);
+    }
+    return validate(root, -Infinity, Infinity)
+}
+
+//isValidBST([5,4,6,null,null,3,7]) → false
