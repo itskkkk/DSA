@@ -62,3 +62,18 @@ function isValidBST(root) {
 }
 
 //isValidBST([5,4,6,null,null,3,7]) → false
+// Write diameterOfBinaryTree(root), which returns the length of the longest path between any two nodes, 
+// measured in edges. The path may or may not pass through the root.
+function diameterOfBinaryTree(root) {
+    let diameter = 0;
+    function height(node) {
+       if(node === null) return 0;
+       const leftHeight = height(node.left);
+       const rightHeight = height(node.right);
+       diameter = Math.max(diameter, leftHeight + rightHeight);
+       return 1 + Math.max(leftHeight, rightHeight);
+    }
+    height(root);
+    return diameter;
+}
+//diameterOfBinaryTree([1,2,null,3,4,5,null,null,6]) → 4
