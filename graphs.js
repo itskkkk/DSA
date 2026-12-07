@@ -10,3 +10,17 @@ function buildGraph(n, edges) {
 }
 
 //buildGraph(4, [[0,1],[0,2],[1,2],[2,3]])  → [[1,2], [0,2], [0,1,3], [2]]
+// Write hasPath(graph, source, destination), which returns true if you can get from source to destination by following edges. 
+// The graph may contain cycles and may be disconnected. A node always has a path to itself.
+function hasPath(graph, source, destination, visited = new Set()) {
+    if(source === destination) return true;
+    visited.add(source);
+    for(const next of graph[source]) {
+        if(!visited.has(next)){
+           if(hasPath(graph, next, destination, visited)) return true;
+        }
+    }
+    return false;
+}
+
+//graph: 0-1, 1-2, 2-0 (a triangle)       hasPath(0, 2) → true
