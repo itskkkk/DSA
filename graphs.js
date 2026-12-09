@@ -44,3 +44,46 @@ function shortestPath(graph, start, end) {
 
 // graph: 0-1, 1-2, 2-3, 3-4, 0-5, 5-4
 // shortestPath(0, 4) → 2     (0 → 5 → 4, not the long way round)
+
+// Write numIslands(grid). The grid is an array of arrays of "1" (land) and "0" (water). 
+// An island is a group of land cells connected horizontally or vertically (not diagonally). Return the number of islands. 
+// You're allowed to modify the grid.
+function numIslands(grid) {
+    if(grid.length === 0) return 0;
+    const rows = grid.length;
+    const cols = grid[0].length;
+    let count = 0;
+
+    const directions = [
+        [1,0], [-1,0], [0,1], [0,-1]
+    ]
+    function dfs(r, c) {
+        if(
+           r < 0     ||  
+           r >= rows ||
+           c < 0     ||
+           c >= cols ||
+           grid[r][c] === "0"
+        ) {
+           return;
+        }
+        grid[r][c] = "0";
+        for(const [dr, dc] of directions) {
+            dfs(r + dr, c + dc);
+        }
+    }
+    for(let r = 0; r < rows; r++) {
+        for(let c = 0; c < cols; c++) {
+            if(grid[r][c] === "1") {
+                count++;
+                dfs(r, c);
+            }
+        }
+    }
+    return count;
+}
+
+// console.log(numIslands([["1","1","0","0","0"],
+//                         ["1","1","0","0","0"],
+//                         ["0","0","1","0","0"],
+//                         ["0","0","0","1","1"]]));
