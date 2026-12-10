@@ -87,3 +87,30 @@ function numIslands(grid) {
 //                         ["1","1","0","0","0"],
 //                         ["0","0","1","0","0"],
 //                         ["0","0","0","1","1"]]));
+
+// You must take courses 0..n-1. 
+// The graph is directed: graph[i] lists the courses that can only be taken after course i (an edge i → j means "do i before j"). 
+// Write canFinish(graph), 
+// which returns true if it's possible to finish all courses. That's exactly the question "does this directed graph have no cycle?".
+ function canFinish(graph) {
+    const n = graph.length
+    let state = new Array(n).fill(0);
+    function dfs(node) {
+        if(state[node] === 1) return false;
+        if(state[node] === 2) return true;
+        state[node] = 1;
+        for(const next of graph[node] || []) {
+            if(!dfs(next)) return false;
+        }
+        state[node] = 2;
+        return true;
+    }
+    for(let node = 0; node < n; node++) {
+        if(state[node] === 0) {
+            if(!dfs(node)) return false;
+        }
+    }
+    return true;
+ }
+
+//[[1,2],[3],[3],[]]    → true     (diamond: 3 is reached twice, no cycle)
