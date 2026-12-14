@@ -114,3 +114,58 @@ function numIslands(grid) {
  }
 
 //[[1,2],[3],[3],[]]    → true     (diamond: 3 is reached twice, no cycle)
+
+// A grid has 0 (empty), 1 (fresh orange) and 2 (rotten orange) cells (numbers this time). 
+// Every minute, each fresh orange next to a rotten one (up, down, left, right) becomes rotten. 
+// Write orangesRotting(grid), which returns the minimum minutes until no fresh orange remains, or -1 if some can never rot. 
+// If there were no fresh oranges to begin with, it's 0.
+function orangesRotting(grid) {
+    let rows = grid.length;
+    let cols = grid[0].length;
+    let queue = [];
+    let minutes = 0;
+    let fresh = 0;
+    for(let r = 0; r < rows; r++) {
+        for(let c = 0; c < cols; c++) {
+            if(grid[r][c] === 2) { 
+                queue.push([r, c]); 
+            }
+            if(grid[r][c] === 1) {
+                fresh++;
+            }
+        }
+    }
+    if(fresh === 0) return 0;
+    const directions = [ 
+        [1, 0], 
+        [-1,0], 
+        [0, 1],
+        [0,-1] 
+    ];
+    let head = 0;
+    while(queue.length > head && fresh > 0) {
+        let size = queue.length - head;
+        for(let i = 0; i < size; i++ ){
+            let [r, c] = queue[head++];
+            for (let [dr, dc] of directions) {
+                let nr = r + dr;
+                let nc = c + dc;
+                if( 
+                    nr >= 0 && 
+                    nr < rows && 
+                    nc >= 0 && 
+                    nc < cols && 
+                    grid[nr][nc] === 1
+                ) {
+                    grid[nr][nc] = 2;
+                    fresh--;
+                    queue.push([nr, nc]);
+                }
+            }
+        }
+        minutes++;
+    }
+    return fresh === 0 ? minutes : -1;
+}
+
+//[[2,1,1],[1,1,0],[0,1,1]] → 4
