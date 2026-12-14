@@ -3,8 +3,8 @@
 function buildGraph(n, edges) {
     const graph = Array.from({ length : n }, () => []);
     for(const [a, b] of edges) {
-        graph(a).push(b);
-        graph(b).push(a);
+        graph[a].push(b);
+        graph[b].push(a);
     }
     return graph;
 }
