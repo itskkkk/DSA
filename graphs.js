@@ -168,4 +168,4 @@ function orangesRotting(grid) {
     return fresh === 0 ? minutes : -1;
 }
 
-//[[2,1,1],[1,1,0],[0,1,1]] → 4
+//console.log(orangesRotting([[2,1,1],[1,1,0],[0,1,1]]));
