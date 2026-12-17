@@ -25,3 +25,19 @@ function rob(nums) {
 
 //console.log(rob([2,7,9,3,1]));
 
+// Write coinChange(coins, amount), which returns the fewest coins needed to make amount (you have unlimited coins of each value), 
+// or -1 if it's impossible. Bottom-up, no recursion.
+function coinChange(coins, amount) {
+    const dp = new Array(amount + 1).fill(Infinity);
+    dp[0] = 0;
+    for(let i = 1; i <= amount; i++) {
+       for(const coin of coins) {
+           if(i - coin >= 0) { 
+             dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+           }
+       }
+    }
+    return dp[amount] === Infinity ? -1 : dp[amount];
+}
+
+//console.log(coinChange([1,3,4], 6));
