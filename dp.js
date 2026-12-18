@@ -41,3 +41,24 @@ function coinChange(coins, amount) {
 }
 
 //console.log(coinChange([1,3,4], 6));
+
+// Write longestCommonSubsequence(a, b), which returns the length of the longest subsequence present in both strings. 
+// A subsequence keeps the order but may skip characters ("ace" is a subsequence of "abcde"). Build a 2D table, no recursion.
+
+function longestCommonSubsequence(a, b) {
+    let m = a.length;
+    let n = b.length;
+    const dp = Array.from( { length : m + 1 }, () => new Array(n + 1).fill(0) );
+    for(let i = 1; i <= m; i++) {
+      for(let j = 1; j <= n; j++) {
+        if(a[i - 1] === b[j - 1]){
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+        } else {
+            dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1])
+        }
+      }
+    }
+    return dp[m][n];
+}
+
+//console.log(longestCommonSubsequence("abcde", "ace"));
