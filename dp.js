@@ -62,3 +62,23 @@ function longestCommonSubsequence(a, b) {
 }
 
 //console.log(longestCommonSubsequence("abcde", "ace"));
+
+// Write canPartition(nums), which returns true if the array can be split into two subsets with equal sums. 
+// Hint: that's the same as asking "can some subset add up to exactly total / 2?" Bottom-up, no recursion. 
+
+function canPartition(nums) {
+    const total = nums.reduce((sum, num) => sum + num, 0);
+    if(total % 2 !== 0) return false;
+    let target = total/2;
+    const dp = new Array(target + 1).fill(false);
+    dp[0] = true;
+    for(let num of nums) {
+      for(let i = target; i >= num; i--) {
+        dp[i] = dp[i] || dp[i - num];
+      }
+      if(dp[target]) return true;
+    }
+    return dp[target];
+}
+
+//console.log(canPartition([1,5,11,5]));
