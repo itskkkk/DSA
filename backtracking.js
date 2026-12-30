@@ -17,3 +17,26 @@ function subsets(nums) {
 }
 
 //console.log(subsets([1,2,3]));
+
+//Write permutations(nums), which returns every ordering of an array of distinct numbers.
+function permutations(nums) {
+   const result = [], path = [];
+   const used = new Array(nums.length).fill(false);
+   function Backtrack() {
+     if(path.length === nums.length) {
+        result.push([...path]);
+        return;
+     }
+     for(let i = 0; i < nums.length; i++) {
+        if(used[i]) continue;
+        used[i] = true;
+        path.push(nums[i]);
+        Backtrack();
+        used[i] = false;
+        path.pop();
+     }
+   }
+   Backtrack();
+   return result;
+}
+//console.log(permutations([1,2,3]));
