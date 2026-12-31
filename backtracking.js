@@ -40,3 +40,28 @@ function permutations(nums) {
    return result;
 }
 //console.log(permutations([1,2,3]));
+
+// Write combinationSum(candidates, target), which returns all unique combinations of the candidates that add up to target.
+// The same number may be used any number of times. 
+// Combinations are unordered, so [2,3] and [3,2] count as one. All candidates are distinct positive integers.
+
+function combinationSum(candidates, target) {
+    const result = [], path = [];
+    function Backtrack(start, remaining) {
+        if(remaining === 0) {
+            result.push([...path]);
+            return;
+        }
+        for(let i = start; i < candidates.length; i++) {
+            if(candidates[i] > remaining) continue;
+            path.push(candidates[i]);
+            Backtrack(i, remaining - candidates[i]);
+            path.pop();
+        }
+    }
+    Backtrack(0, target);
+    return result
+}
+ 
+console.log(combinationSum([2,3,5], 8));
+
