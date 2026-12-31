@@ -63,5 +63,21 @@ function combinationSum(candidates, target) {
     return result
 }
  
-console.log(combinationSum([2,3,5], 8));
+//console.log(combinationSum([2,3,5], 8));
+
+//Write generateParenthesis(n), which returns every valid string of n pairs of round brackets.
+
+function generateParenthesis(n) {
+    const result = [];
+    function backtrack(current, open, close) {
+        if(current.length === 2 * n) {
+            result.push(current);
+            return;
+        }
+        if(open < n) backtrack(current + "(", open + 1, close);
+        if(close < open) backtrack(current + ")", open, close + 1);
+    }
+    backtrack("", 0, 0)
+    return result;
+}
 
